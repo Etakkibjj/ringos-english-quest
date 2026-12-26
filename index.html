@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11182e">
+  <meta name="description" content="Una misión de inglés por día para Ringo: escucha, habla, juega y sube de nivel.">
+  <title>Ringo's English Quest</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Ringo's English Quest inicio">
+        <span class="brand-mark">R<span>!</span></span>
+        <span class="brand-copy"><strong>RINGO'S QUEST</strong><small>ENGLISH MODE</small></span>
+      </a>
+      <div class="top-stats">
+        <div class="top-stat"><span class="stat-icon">⚡</span><strong id="topXp">0 XP</strong></div>
+        <div class="top-stat"><span class="stat-icon">🔥</span><strong id="topStreak">0 days</strong></div>
+      </div>
+    </header>
+
+    <main id="appMain">
+      <section id="welcomeView" class="welcome-view">
+        <div class="welcome-grid">
+          <div class="welcome-copy">
+            <div class="eyebrow"><span class="pulse-dot"></span> YOUR NEXT ADVENTURE STARTS HERE</div>
+            <h1>Ready, <span>Ringo</span>?</h1>
+            <p class="welcome-lead">10 minutos por día. Un montón de misiones. Un nuevo superpoder: <b>hablar inglés.</b></p>
+            <div class="welcome-chips"><span>🎮 Gaming English</span><span>⚽ Football English</span><span>🗣️ Speak every day</span></div>
+            <button id="startJourney" class="primary-btn big-btn">START MY QUEST <span>➜</span></button>
+            <p class="tiny-note">Sin notas ni presión. Cada misión es un paso adelante.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orb orb-one"></div><div class="orb orb-two"></div>
+            <div class="floating-ball">⚽</div><div class="floating-pad">🎮</div>
+            <div class="mascot-card">
+              <div class="mascot-face"><span class="mascot-hair"></span><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="smile"></span><span class="cheek cheek-left"></span><span class="cheek cheek-right"></span></div>
+              <div class="mascot-shirt">R!</div>
+              <div class="mascot-caption">PLAYER 01 <span>★ ★ ★</span></div>
+            </div>
+            <div class="level-pill">LEVEL 01 <b>ROOKIE</b></div>
+          </div>
+        </div>
+        <div class="welcome-bottom">
+          <div><span class="mini-icon">⏱️</span><b>10 min</b><small>Every day</small></div>
+          <div><span class="mini-icon">🗺️</span><b>365 days</b><small>52 weekly missions</small></div>
+          <div><span class="mini-icon">🏆</span><b>12 levels</b><small>One big adventure</small></div>
+        </div>
+      </section>
+
+      <section id="questView" class="quest-view hidden">
+        <div class="greeting-row">
+          <div><div class="eyebrow"><span class="pulse-dot"></span> PLAYER 01 · DAILY QUEST</div><h1 id="greetingTitle">Hey, Ringo!</h1><p id="greetingSub" class="muted">Ready to level up your English?</p></div>
+          <div class="level-badge"><span>YOUR LEVEL</span><strong id="levelNumber">01</strong><small id="levelName">ROOKIE</small></div>
+        </div>
+        <div class="main-progress-card">
+          <div class="progress-head"><div><span class="card-kicker">YEAR PROGRESS</span><h2 id="progressTitle">Mission 1 of 365</h2></div><strong id="yearPercent">0%</strong></div>
+          <div class="progress-track"><span id="yearProgressFill"></span></div>
+          <div class="progress-foot"><span id="weekLabel">WEEK 01 / 52</span><span id="stageLabel">PRE-A1 → A1</span></div>
+        </div>
+        <div id="todayLesson" class="lesson-card"></div>
+        <div class="quick-stats-grid">
+          <div class="quick-stat"><span>🗣️</span><strong id="speakingCount">0</strong><small>Speaking reps</small></div>
+          <div class="quick-stat"><span>🎧</span><strong id="listeningCount">0</strong><small>Listen & repeat</small></div>
+          <div class="quick-stat"><span>📚</span><strong id="wordCount">0</strong><small>Words discovered</small></div>
+        </div>
+      </section>
+
+      <section id="mapView" class="map-view hidden">
+        <div class="section-heading"><div class="eyebrow">THE BIG ADVENTURE</div><h1>Quest Map <span>🗺️</span></h1><p class="muted">12 mundos. 52 semanas. 365 misiones pequeñas.</p></div>
+        <div class="map-summary" id="mapSummary"></div>
+        <div id="monthMap" class="month-map"></div>
+      </section>
+
+      <section id="progressView" class="progress-view hidden">
+        <div class="section-heading"><div class="eyebrow">PLAYER STATS</div><h1>My Progress <span>📈</span></h1><p class="muted">Lo importante no es la velocidad: es todo lo que ya podés decir.</p></div>
+        <div class="dashboard-grid">
+          <div class="dashboard-stat"><span>🏆</span><strong id="progressXp">0</strong><small>Total XP</small></div>
+          <div class="dashboard-stat"><span>✅</span><strong id="progressMissions">0</strong><small>Missions done</small></div>
+          <div class="dashboard-stat"><span>🔥</span><strong id="progressStreak">0</strong><small>Day streak</small></div>
+          <div class="dashboard-stat"><span>🗣️</span><strong id="progressSpeaking">0</strong><small>Speaking practice</small></div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-title"><div><span class="card-kicker">SKILL TRACKER</span><h2>Skills unlocked</h2></div><span class="panel-emoji">🎯</span></div>
+          <div class="skill-row"><div><span>🗣️ Speaking</span><b id="skillSpeakingText">0%</b></div><div class="skill-track"><span id="skillSpeaking"></span></div></div>
+          <div class="skill-row"><div><span>🎧 Listening</span><b id="skillListeningText">0%</b></div><div class="skill-track"><span id="skillListening"></span></div></div>
+          <div class="skill-row"><div><span>🧠 Vocabulary</span><b id="skillVocabText">0%</b></div><div class="skill-track"><span id="skillVocab"></span></div></div>
+          <p class="tracker-note">Estos indicadores muestran práctica realizada, no una nota ni una certificación de nivel.</p>
+        </div>
+        <div class="panel-card">
+          <div class="panel-title"><div><span class="card-kicker">MONTHLY CHECKPOINTS</span><h2>What can I do?</h2></div><span class="panel-emoji">🚩</span></div>
+          <p class="checkpoint-intro">Cada mes, un adulto puede escuchar a Ringo y marcar qué tan independiente se siente usando el inglés.</p>
+          <div id="checkpointList" class="checkpoint-list"></div>
+        </div>
+        <div class="privacy-note"><span>🔒</span><div><b>Your progress stays on this device.</b><p>No hay cuenta, publicidad, grabación de voz ni envío de datos. El avance se guarda localmente en este navegador.</p></div></div>
+        <button id="resetProgress" class="text-btn">Reset adventure</button>
+      </section>
+    </main>
+
+    <nav id="bottomNav" class="bottom-nav hidden" aria-label="Main navigation">
+      <button class="nav-btn active" data-view="questView"><span>🎯</span><small>Today</small></button>
+      <button class="nav-btn" data-view="mapView"><span>🗺️</span><small>Quest Map</small></button>
+      <button class="nav-btn" data-view="progressView"><span>🏆</span><small>Progress</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
