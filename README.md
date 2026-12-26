@@ -12,7 +12,7 @@ A bilingual, mobile-first English speaking practice web app for an 11-year-old l
 - A short multiple-choice vocabulary check for every daily session.
 - XP, levels, streaks, a 12-month quest map and monthly adult observation checkpoints.
 - Local progress storage in the browser (`localStorage`). No user account, analytics, advertisements, remote database or audio recording.
-- Progressive Web App support: manifest, icons, service worker and offline app shell after the first successful online load.
+- Android-ready Progressive Web App: install manifest, standard and maskable PNG icons, Apple touch icon, favicons, custom install button, service worker updates and offline app shell after the first successful online load.
 
 ## Publish to GitHub Pages
 
@@ -21,10 +21,21 @@ A bilingual, mobile-first English speaking practice web app for an 11-year-old l
 3. In GitHub, open **Settings → Pages**.
 4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` (or your default branch) and `/ (root)`, then save.
 5. Wait for GitHub Pages to publish. Open the URL GitHub provides, normally `https://YOUR-USER.github.io/ringos-english-quest/`.
-6. On Android Chrome, open that URL, then use **Install app** or **Add to Home screen** from the browser menu. The exact wording can vary by Chrome version.
-7. Open the installed app once while online so its service worker can cache the app shell. Then test it with airplane mode.
+6. On Android Chrome, open that URL and keep the page open until the install option appears. You can use the app’s **INSTALL** button (when Chrome exposes the install event) or Chrome menu ⋮ → **Install app** / **Add to Home screen**.
+7. Open the installed app once while online. Wait a few seconds for the service worker to cache the app shell, then test it with airplane mode.
+8. If Chrome does not offer installation immediately, use the site for a moment, reload it once, and check the browser menu again. The install promotion depends on browser support and engagement signals.
 
 For a repository whose name is different, GitHub Pages will use that repository name in the URL. All manifest and service-worker paths are relative, so the app supports the normal project-site URL.
+
+## Android installation notes
+
+This project is a **PWA**. On Android, Chrome installs it as a standalone app with its own launcher icon and app window; it is not an APK and does not require Google Play. The manifest includes separate `any` and `maskable` icons at 192×192 and 512×512, plus Apple touch and browser favicon assets. The install button appears when the browser dispatches `beforeinstallprompt`; browsers that do not expose that event can still use their own menu installation flow.
+
+The offline shell is cached after the first successful online visit. Speech playback uses the device/browser text-to-speech engine; voices may need to be downloaded in Android language settings and may not be available while offline on every device. Progress remains in local browser storage and is not synchronized between devices.
+
+### If you need an APK
+
+A signed APK or Android App Bundle is a separate native packaging step (for example, with a Trusted Web Activity or Capacitor). GitHub Pages publishes the PWA website; it does not produce an APK.
 
 ## Local testing
 

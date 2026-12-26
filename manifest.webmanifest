@@ -1,18 +1,49 @@
 {
   "id": "./",
   "name": "Ringo's English Quest",
-  "short_name": "Ringo English",
-  "description": "Una misión de inglés por día para Ringo.",
+  "short_name": "Ringo Quest",
+  "description": "Una aventura diaria para aprender inglés con gaming, fútbol, escucha y conversación. Misiones breves de 10 minutos para avanzar durante todo un año.",
   "lang": "es-AR",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#0b1020",
   "theme_color": "#11182e",
+  "categories": [
+    "education",
+    "games"
+  ],
   "prefer_related_applications": false,
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

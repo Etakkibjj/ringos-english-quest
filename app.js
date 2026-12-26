@@ -19,6 +19,47 @@
   let activeView = 'questView';
   let session = { spoken: false, correct: false, answered: false, selected: null };
   let toastTimer = null;
+  let deferredInstallPrompt = null;
+
+  function setupInstallExperience() {
+    const installButton = $('installApp');
+    if (!installButton) return;
+
+    const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone()) installButton.classList.add('hidden');
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (!isStandalone()) installButton.classList.remove('hidden');
+    });
+
+    installButton.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) {
+        showToast('En Chrome: menú ⋮ → Instalar aplicación o Agregar a pantalla principal.');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (choice && choice.outcome === 'accepted') {
+        installButton.classList.add('hidden');
+        showToast('¡Ringo Quest se está instalando!');
+      } else {
+        showToast('Podés instalarla más tarde desde el menú del navegador.');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      installButton.classList.add('hidden');
+      showToast('¡App instalada! Buscá Ringo Quest en tu pantalla de inicio.');
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && isStandalone()) installButton.classList.add('hidden');
+    });
+  }
 
   function blankState() {
     return { startedAt: null, completedDays: [], listenCount: 0, speakingCount: 0, checkpoints: {} };
@@ -350,6 +391,7 @@
     showToast('Adventure reset. Start again whenever you are ready!');
   }
   function init() {
+    setupInstallExperience();
     if (curriculum.length !== 52) console.warn('Ringo curriculum should contain 52 weeks.');
     $('startJourney').addEventListener('click', startQuest);
     $('resetProgress').addEventListener('click', resetQuest);
